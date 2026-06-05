@@ -1,4 +1,4 @@
-import { AttestationResponse, OverviewResponse } from "../models";
+import { AttestationResponse, OverviewResponse, VALIDATOR_COUNT } from "../models";
 
 export function AttestationGridComponent ({
     data,
@@ -30,7 +30,7 @@ export function AttestationGridComponent ({
           </tr>
         </thead>
         <tbody>
-          {Array.from({ length: 11 }, (_, validatorIndex) => (
+          {Array.from({ length: VALIDATOR_COUNT }, (_, validatorIndex) => (
             <tr key={validatorIndex}>
               <td className="px-2 py-2 border border-zinc-800 whitespace-nowrap">Validator #{validatorIndex}</td>
               {weekNames.length > 0

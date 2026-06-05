@@ -5,7 +5,7 @@ import { defaultWagmiConfig } from "@web3modal/wagmi";
 import { base, mainnet } from "viem/chains";
 import { WagmiProvider } from "wagmi";
 import Section from "./Section";
-import { ChallengeResponse, OverviewResponse } from "../models";
+import { ChallengeResponse, OverviewResponse, VALIDATOR_COUNT } from "../models";
 import { AttestationGridComponent } from "./AttestationGridComponent";
 import { Suspense, useEffect, useState } from "react";
 import ValidatorIndexInput from "./ValidatorIndexInput";
@@ -69,7 +69,9 @@ export default function MainPageBody() {
 function ActualMainBody() {
   const [validatorIndex, setValidatorIndexInt] = useState(0);
   useEffect(() => {
-    setValidatorIndexInt(parseInt(window.localStorage.getItem('validatorIndex') ?? "0"));
+    const storedIndex = parseInt(window.localStorage.getItem('validatorIndex') ?? "0", 10);
+    const clampedIndex = Math.min(Math.max(storedIndex, 0), VALIDATOR_COUNT - 1);
+    setValidatorIndexInt(clampedIndex);
   }, []);
 
   const setValidatorIndex = (validatorIndex: number) => {

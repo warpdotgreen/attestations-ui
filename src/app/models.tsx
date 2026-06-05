@@ -1,3 +1,5 @@
+export const VALIDATOR_COUNT = 10;
+
 export type ChallengeResponse = {
   week: number;
   challenge: string;
