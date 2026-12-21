@@ -3,7 +3,7 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 
 const CopyPlugin = require('copy-webpack-plugin');
-
+const isCloudflare = process.env.NEXT_PUBLIC_DEPLOY_TARGET === 'cloudflare';
 
 const nextConfig = {
   webpack: (config, { isServer }) => {
@@ -23,14 +23,20 @@ const nextConfig = {
     config.externals.push('pino-pretty', 'lokijs', 'encoding')
     return config;
   },
-  async rewrites() {
-    return [
-      {
-        source: '/:path*/blsjs.wasm',
-        destination: '/blsjs.wasm',
-      }
-    ]
-  },
+  // Cloudflare serves the WASM rewrite from public/_redirects.
+  ...(isCloudflare ? {
+    output: 'export',
+    images: { unoptimized: true },
+  } : {
+    async rewrites() {
+      return [
+        {
+          source: '/:path*/blsjs.wasm',
+          destination: '/blsjs.wasm',
+        }
+      ]
+    },
+  }),
 };
 
 export default nextConfig;
