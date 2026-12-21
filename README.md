@@ -48,11 +48,18 @@ The application reads `NEXT_PUBLIC_API_URL` at build time. The tracked
 `.env` points to the public attestations API. For a local build against a
 different API, set that variable with a trailing slash.
 
-The **Cloudflare** workflow builds `out/` on pull requests and pushes to
-`master`. After adding the `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID` repository secrets, run the workflow manually from
-`master` to publish the `attestations-ui` Worker at its `workers.dev` URL.
-The workflow keeps the Cloudflare credentials in the deploy step.
+The **Cloudflare** workflow builds `out/` without deployment credentials.
+If either `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` is missing from
+the repository secrets, deployment skips with a warning. After adding both,
+rerun the PR workflow to get a preview.
+
+- Pushes and manual runs on `master` deploy `attestations-ui` to `workers.dev`.
+- Same-repository PRs get a `pr-<number>` alias on the separate
+  `attestations-ui-preview` Worker. The workflow updates one PR comment with
+  the preview URL. Previews use the public attestations API by default.
+- Fork PRs and manual runs on other branches only build.
+
+This workflow leaves Vercel and public DNS unchanged.
 
 Verify the validator list, API access, Chia and EVM wallet flows, and WASM
 loading at the Worker URL before routing `attestations.warp.green` to it.
