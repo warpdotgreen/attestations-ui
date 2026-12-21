@@ -1,4 +1,5 @@
-export const VALIDATOR_COUNT = 10;
+// Validator set after the 2026-12-16 rekey: 7 validators, numbered 0-6 (must match attestations-api config.json).
+export const VALIDATOR_COUNT = 7;
 
 export type ChallengeResponse = {
   week: number;

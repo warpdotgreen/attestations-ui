@@ -66,16 +66,20 @@ export default function MainPageBody() {
   );
 }
 
+const VALIDATOR_INDEX_KEY = 'validatorIndex-v2';
+
 function ActualMainBody() {
   const [validatorIndex, setValidatorIndexInt] = useState(0);
   useEffect(() => {
-    const storedIndex = parseInt(window.localStorage.getItem('validatorIndex') ?? "0", 10);
+    // New storage key: indexes saved before the 2026-12-16 rekey use the old numbering and
+    // would select the wrong validator now, so each validator picks theirs again.
+    const storedIndex = parseInt(window.localStorage.getItem(VALIDATOR_INDEX_KEY) ?? "0", 10);
     const clampedIndex = Math.min(Math.max(storedIndex, 0), VALIDATOR_COUNT - 1);
     setValidatorIndexInt(clampedIndex);
   }, []);
 
   const setValidatorIndex = (validatorIndex: number) => {
-    window.localStorage.setItem('validatorIndex', validatorIndex.toString());
+    window.localStorage.setItem(VALIDATOR_INDEX_KEY, validatorIndex.toString());
     setValidatorIndexInt(validatorIndex);
   };
 
