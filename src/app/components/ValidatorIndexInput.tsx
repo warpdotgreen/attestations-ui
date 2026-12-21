@@ -2,7 +2,7 @@ import React from 'react';
 import { VALIDATOR_COUNT } from '../models';
 
 interface ValidatorIndexInputProps {
-  validatorIndex: number;
+  validatorIndex: number | null;
   setValidatorIndex: (index: number) => void;
 }
 
@@ -18,10 +18,13 @@ const ValidatorIndexInput: React.FC<ValidatorIndexInputProps> = ({ validatorInde
       </label>
       <select
         id="validatorIndex"
-        value={validatorIndex}
+        value={validatorIndex ?? ""}
         onChange={handleChange}
         className="bg-zinc-800 text-zinc-300 border border-zinc-600 rounded p-2"
       >
+        <option value="" disabled>
+          Select
+        </option>
         {Array.from({ length: VALIDATOR_COUNT }, (_, index) => (
           <option key={index} value={index}>
             {index}
